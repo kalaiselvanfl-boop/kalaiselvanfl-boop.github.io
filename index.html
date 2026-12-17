@@ -3,451 +3,947 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kalaiselvan S — Operations, Project Delivery & Automation</title>
-  <meta name="description" content="Senior Analyst with 3.5 years of experience in consulting operations, project delivery, finance & compliance, bid/RFP management, and process automation." />
+  <title>KALAISELVAN.S — Operations, Systems & Execution</title>
+  <meta name="description" content="Senior Analyst with 3.5+ years turning complex finance, tender, HRIS, and compliance operations into automated, repeatable systems. Based in Bengaluru." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-          },
           colors: {
-            brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              600: '#4f46e5',
-              700: '#4338ca',
-              900: '#1e1b4b',
-            }
+            paper: '#F6F4EE',
+            paperDark: '#ECE9DF',
+            ink: '#111111',
+            inkSoft: '#3A3A36',
+            signal: '#FF4D00',
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
           }
         }
       }
     };
   </script>
   <style>
+    :root {
+      --paper: #F6F4EE;
+      --ink: #111111;
+      --signal: #FF4D00;
+      --hairline: rgba(17, 17, 17, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle editorial grain overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.025;
+      background-image: radial-gradient(#111111 0.65px, transparent 0.65px);
+      background-size: 4px 4px;
+    }
+
+    .hairline { border-color: var(--hairline); }
+    .hairline-b { border-bottom: 1px solid var(--hairline); }
+    .hairline-t { border-top: 1px solid var(--hairline); }
+    .hairline-l { border-left: 1px solid var(--hairline); }
+    .hairline-r { border-right: 1px solid var(--hairline); }
+    .hairline-all { border: 1px solid var(--ink); }
+
+    /* Infinite Kinetic Marquee */
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee-scroll 30s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Inline SVG Motion Graphics */
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spin-reverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes dash-flow {
+      to { stroke-dashoffset: -48; }
+    }
+    @keyframes pulse-node {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+    @keyframes radar-sweep {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes bar-breathe {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(0.82); }
+    }
+    @keyframes signal-blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    .svg-spin { transform-origin: center; animation: spin-slow 24s linear infinite; }
+    .svg-spin-rev { transform-origin: center; animation: spin-reverse 18s linear infinite; }
+    .svg-radar { transform-origin: 120px 80px; animation: radar-sweep 5s linear infinite; }
+    .svg-dash { stroke-dasharray: 6 6; animation: dash-flow 2.2s linear infinite; }
+    .svg-pulse { transform-origin: center; transform-box: fill-box; animation: pulse-node 2.4s ease-in-out infinite; }
+    .svg-bar { transform-origin: bottom; transform-box: fill-box; animation: bar-breathe 3.2s ease-in-out infinite; }
+    .blink-dot { animation: signal-blink 1.6s ease-in-out infinite; }
+
+    /* Reveal on Scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Animated Data Bar in Dark Band */
+    .data-bar-fill {
+      width: 0;
+      transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Editorial magnetic invert button */
+    .btn-editorial {
+      position: relative;
+      overflow: hidden;
+      transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, transform 0.2s ease;
+    }
+    .btn-editorial:hover {
+      background-color: var(--signal);
+      border-color: var(--signal);
+      color: #FFFFFF;
+    }
+
+    /* Case study row hover invert */
+    .case-card {
+      transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.25s ease;
+    }
+    .case-card:hover {
+      border-color: var(--ink);
+      background-color: #FFFFFF;
+    }
+    .case-card:hover .case-index {
+      color: var(--signal);
+    }
+    .case-card:hover .case-arrow {
+      transform: translate(4px, -4px);
+      color: var(--signal);
+    }
+    .case-arrow {
+      transition: transform 0.25s ease, color 0.25s ease;
+    }
+
+    /* Filter pill active */
+    .filter-pill.active {
+      background-color: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    /* Print Styles */
     @media print {
       .no-print { display: none !important; }
-      body { background: #ffffff !important; color: #0f172a !important; }
-      section { break-inside: avoid; page-break-inside: avoid; }
-    }
-    .modal-backdrop {
-      transition: opacity 0.2s ease;
+      body::before { display: none !important; }
+      body {
+        background: #FFFFFF !important;
+        color: #111111 !important;
+        font-size: 11px !important;
+      }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      .data-bar-fill { width: var(--target) !important; }
+      .bg-ink {
+        background: #FFFFFF !important;
+        color: #111111 !important;
+        border: 1px solid #111111 !important;
+      }
+      .text-paper { color: #111111 !important; }
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
+<body class="selection:bg-signal selection:text-white">
 
-  <!-- Sticky Navigation Bar -->
-  <header class="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/90 backdrop-blur-md no-print">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-      <a href="#top" class="flex items-center gap-2.5 text-slate-900">
-        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-xs font-bold tracking-tight text-white">KS</span>
-        <span class="text-base font-semibold tracking-tight">Kalaiselvan S</span>
+  <!-- Minimal Sticky Top Navigation -->
+  <header class="sticky top-0 z-40 w-full bg-paper/95 backdrop-blur-sm hairline-b no-print">
+    <div class="mx-auto flex max-w-[1440px] items-center justify-between px-4 py-3 sm:px-6 lg:px-10">
+      <a href="#top" class="flex items-center gap-2.5 font-display text-sm font-bold tracking-tight uppercase sm:text-base">
+        <span class="inline-block h-2.5 w-2.5 bg-signal blink-dot"></span>
+        KALAISELVAN.S
       </a>
-      <nav class="hidden items-center gap-7 text-sm font-medium text-slate-600 md:flex">
-        <a href="#about" class="transition-colors hover:text-slate-900">About</a>
-        <a href="#impact" class="transition-colors hover:text-slate-900">Impact</a>
-        <a href="#case-studies" class="transition-colors hover:text-slate-900">Case Studies</a>
-        <a href="#projects" class="transition-colors hover:text-slate-900">Projects</a>
-        <a href="#skills" class="transition-colors hover:text-slate-900">Skills</a>
-        <a href="#contact" class="rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-600">Contact</a>
+
+      <nav class="hidden items-center gap-7 font-mono text-[11px] font-semibold tracking-wider uppercase md:flex">
+        <a href="#work" class="transition-colors hover:text-signal">WORK</a>
+        <a href="#systems" class="transition-colors hover:text-signal">SYSTEMS</a>
+        <a href="#builds" class="transition-colors hover:text-signal">ABOUT</a>
+        <a href="#contact" class="transition-colors hover:text-signal">CONTACT</a>
       </nav>
-      <!-- Mobile menu button -->
-      <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="inline-flex items-center justify-center rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-100 md:hidden">
-        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
+
+      <div class="flex items-center gap-3">
+        <span id="blr-clock" class="hidden font-mono text-[11px] font-medium tracking-wider text-inkSoft sm:inline-block">
+          BLR --:--:-- IST
+        </span>
+        <button onclick="window.print()" type="button" class="btn-editorial border border-ink bg-ink px-3 py-1.5 font-mono text-[11px] font-semibold tracking-wider text-paper uppercase">
+          SAVE PDF
+        </button>
+        <button id="mobile-toggle" type="button" aria-label="Toggle Menu" class="border border-ink p-1.5 md:hidden">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="square" stroke-width="2" d="M4 7h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
     </div>
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-4 py-3 md:hidden">
-      <div class="flex flex-col space-y-2 text-sm font-medium text-slate-700">
-        <a href="#about" class="rounded-lg px-3 py-2 hover:bg-slate-50">About</a>
-        <a href="#impact" class="rounded-lg px-3 py-2 hover:bg-slate-50">Impact</a>
-        <a href="#case-studies" class="rounded-lg px-3 py-2 hover:bg-slate-50">Case Studies</a>
-        <a href="#projects" class="rounded-lg px-3 py-2 hover:bg-slate-50">Projects</a>
-        <a href="#skills" class="rounded-lg px-3 py-2 hover:bg-slate-50">Skills</a>
-        <a href="#contact" class="rounded-lg bg-slate-900 px-3 py-2 text-center font-semibold text-white">Contact</a>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-drawer" class="hidden border-t border-ink/20 bg-paper px-4 py-4 md:hidden">
+      <div class="flex flex-col gap-3 font-mono text-xs font-semibold tracking-wider uppercase">
+        <a href="#work" class="py-1 hover:text-signal">WORK</a>
+        <a href="#systems" class="py-1 hover:text-signal">SYSTEMS</a>
+        <a href="#builds" class="py-1 hover:text-signal">ABOUT</a>
+        <a href="#contact" class="py-1 hover:text-signal">CONTACT</a>
+        <span id="blr-clock-mobile" class="pt-2 text-inkSoft hairline-t">BLR --:--:-- IST</span>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero Section -->
-    <section id="about" class="border-b border-slate-200 bg-white">
-      <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-        <div class="max-w-3xl">
-          <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-indigo-200/80 bg-indigo-50 px-3.5 py-1 text-xs font-semibold text-indigo-700">
-            <span class="h-1.5 w-1.5 rounded-full bg-indigo-600"></span>
-            Bengaluru, India &bull; Open to PM &amp; BizOps Roles
-          </div>
-          <h1 class="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
-            Kalaiselvan S
-          </h1>
-          <p class="mt-4 text-xl font-medium leading-snug text-slate-700 sm:text-2xl">
-            Operations, Project Delivery &amp; Automation &mdash; turning ambiguous, multi-team workflows into repeatable, automated systems.
-          </p>
-          <p class="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">
-            Senior Analyst (B.E. CSE) with 3.5 years of experience at <strong class="font-semibold text-slate-900">Black Brix (Kalinth Advisors Pvt. Ltd.)</strong> bridging consulting operations, finance &amp; compliance, bid/RFP management, and Python/Apps Script automation. Targeting Project Manager, Business Operations &amp; Strategy, Product Operations Analyst, and Domain Consultant roles.
-          </p>
-          <div class="mt-8 flex flex-wrap items-center gap-3.5 no-print">
-            <a href="#case-studies" class="inline-flex items-center justify-center rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-indigo-600">
-              View Case Studies
-              <svg class="ml-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-              </svg>
-            </a>
-            <a href="https://github.com/kalaiselvanfl-boop/JobHunterGlobal" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 shadow-sm transition-all hover:border-slate-400 hover:bg-slate-50 hover:text-slate-900">
-              <svg class="mr-2 h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
-              </svg>
-              GitHub
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <!-- HERO SECTION: Asymmetric Swiss-Grid + Live Canvas Network -->
+    <section class="relative w-full overflow-hidden hairline-b">
+      <!-- Live Interactive HTML5 Canvas Operations Network -->
+      <canvas id="ops-canvas" class="pointer-events-auto absolute inset-0 h-full w-full opacity-90"></canvas>
 
-    <!-- Key Impact Metrics Strip -->
-    <section id="impact" class="py-12 sm:py-16">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:border-indigo-200 hover:shadow-md">
-            <p class="text-3xl font-extrabold tracking-tight text-slate-900">3.5+ Yrs</p>
-            <p class="mt-1.5 text-sm font-medium text-slate-600">Consulting Operations &amp; Delivery</p>
-          </div>
-          <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:border-indigo-200 hover:shadow-md">
-            <p class="text-3xl font-extrabold tracking-tight text-slate-900">80+</p>
-            <p class="mt-1.5 text-sm font-medium text-slate-600">End-to-End Tenders Managed (eProc / KPPP)</p>
-          </div>
-          <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:border-indigo-200 hover:shadow-md">
-            <p class="text-3xl font-extrabold tracking-tight text-slate-900">₹13.11 Cr</p>
-            <p class="mt-1.5 text-sm font-medium text-slate-600">Annual Invoice Volume Overseen (FY 25–26)</p>
-          </div>
-          <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:border-indigo-200 hover:shadow-md">
-            <p class="text-3xl font-extrabold tracking-tight text-slate-900">70+</p>
-            <p class="mt-1.5 text-sm font-medium text-slate-600">Company Assets &amp; HRIS Rollout Tracked</p>
-          </div>
-        </div>
-      </div>
-    </section>
+      <div class="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
 
-    <!-- Core Case Studies Section -->
-    <section id="case-studies" class="border-y border-slate-200 bg-white py-16 sm:py-20">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div class="max-w-2xl">
-            <p class="text-xs font-bold uppercase tracking-wider text-indigo-600">Selected Work</p>
-            <h2 class="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Core Case Studies</h2>
-            <p class="mt-2 text-sm text-slate-600 sm:text-base">
-              Click any card to inspect the full <strong class="font-medium text-slate-800">Problem &rarr; Action &rarr; Outcome</strong> breakdown.
-            </p>
-          </div>
-          <!-- Category Filter Buttons -->
-          <div class="flex flex-wrap gap-2 no-print" id="case-filters">
-            <button data-filter="all" class="filter-btn rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition-colors">All</button>
-            <button data-filter="Change Management & Systems" class="filter-btn rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100">Systems</button>
-            <button data-filter="Financial Ops & Compliance" class="filter-btn rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100">Finance Ops</button>
-            <button data-filter="Project Delivery & Stakeholder Ops" class="filter-btn rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100">Tenders &amp; Delivery</button>
-            <button data-filter="Process Automation" class="filter-btn rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100">Automation</button>
-          </div>
-        </div>
+          <!-- Left Asymmetric Editorial Column -->
+          <div class="flex flex-col justify-between py-14 sm:py-20 lg:col-span-8 lg:py-24 lg:pr-10">
+            <div>
+              <div class="mb-6 inline-flex items-center gap-2 border border-ink bg-paper/90 px-3 py-1 font-mono text-[11px] font-semibold tracking-wider uppercase">
+                <span class="h-1.5 w-1.5 bg-signal blink-dot"></span>
+                OPERATOR &amp; BUILDER // BENGALURU, IN
+              </div>
 
-        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2" id="case-studies-grid">
-          <!-- Cards populated via JavaScript -->
-        </div>
-      </div>
-    </section>
+              <h1 class="font-display text-[2.8rem] font-bold leading-[0.94] tracking-[-0.04em] text-ink uppercase sm:text-[4.2rem] lg:text-[5.25rem]">
+                OPERATIONS.<br />
+                SYSTEMS.<br />
+                <span class="text-signal">EXECUTION.</span>
+              </h1>
 
-    <!-- Independent Projects & Strategy Work -->
-    <section id="projects" class="py-16 sm:py-20">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl">
-          <p class="text-xs font-bold uppercase tracking-wider text-indigo-600">Independent Builds &amp; Strategy</p>
-          <h2 class="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Projects &amp; Strategy Work</h2>
-          <p class="mt-2 text-sm text-slate-600 sm:text-base">
-            Side builds, product concepts, and executive market research demonstrating technical curiosity and structured thinking.
-          </p>
-        </div>
-
-        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-          <!-- Project 1: JobHunterGlobal -->
-          <article class="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:border-indigo-200 hover:shadow-md">
-            <div class="flex items-center justify-between">
-              <span class="rounded-md bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700">Python &bull; GitHub Actions</span>
+              <p class="mt-7 max-w-xl bg-paper/80 p-3 text-base leading-relaxed text-inkSoft backdrop-blur-[2px] sm:text-lg lg:bg-transparent lg:p-0">
+                Senior Analyst with <strong class="font-semibold text-ink">3.5+ years</strong> turning complex finance, tender, HRIS, and compliance operations into automated, repeatable systems. B.E. CSE. Based in Bengaluru.
+              </p>
             </div>
-            <h3 class="mt-4 text-lg font-bold text-slate-900">JobHunterGlobal</h3>
-            <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
-              GitHub-hosted automated job-search aggregator (<code>job_bot.py</code>, <code>job_sources.py</code>) demonstrating Python scripting, API/source parsing, and automated GitHub Actions workflows.
-            </p>
-            <div class="mt-6 pt-4 border-t border-slate-100">
-              <a href="https://github.com/kalaiselvanfl-boop/JobHunterGlobal" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-semibold text-indigo-600 transition-colors hover:text-indigo-800">
-                View Repository
-                <svg class="ml-1.5 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+
+            <div class="mt-10 flex flex-wrap items-center gap-3 no-print">
+              <a href="#work" class="btn-editorial inline-flex items-center gap-2 border border-ink bg-ink px-6 py-3.5 font-mono text-xs font-semibold tracking-wider text-paper uppercase">
+                EXPLORE WORK
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="square" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
                 </svg>
               </a>
+              <a href="#systems" class="btn-editorial inline-flex items-center gap-2 border border-ink bg-paper px-6 py-3.5 font-mono text-xs font-semibold tracking-wider text-ink uppercase">
+                FY 25–26 DATA
+              </a>
+              <a href="https://github.com/kalaiselvanfl-boop/JobHunterGlobal" target="_blank" rel="noopener noreferrer" class="btn-editorial inline-flex items-center gap-2 border border-ink/30 bg-paper/90 px-5 py-3.5 font-mono text-xs font-semibold tracking-wider text-ink uppercase">
+                GITHUB ↗
+              </a>
             </div>
-          </article>
+          </div>
 
-          <!-- Project 2: PaathAi -->
-          <article class="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:border-indigo-200 hover:shadow-md">
-            <div class="flex items-center justify-between">
-              <span class="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">Product Concept &bull; Strategy</span>
+          <!-- Right Editorial Metadata & Animated Orbital Dial -->
+          <div class="flex flex-col justify-between border-t border-ink/20 py-10 lg:col-span-4 lg:border-l lg:border-t-0 lg:py-20 lg:pl-10">
+            <!-- Custom Animated SVG Orbital Telemetry Dial -->
+            <div class="mx-auto flex w-full max-w-[300px] items-center justify-center rounded-sm border border-ink bg-paper/90 p-5 backdrop-blur-sm lg:mx-0 lg:max-w-none">
+              <svg viewBox="0 0 260 220" class="h-48 w-full" aria-label="Animated orbital operations dial">
+                <!-- Outer hairline ring -->
+                <circle cx="130" cy="110" r="90" fill="none" stroke="rgba(17,17,17,0.16)" stroke-width="1" />
+                <!-- Dashed spinning ring -->
+                <g class="svg-spin">
+                  <circle cx="130" cy="110" r="76" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="4 10" />
+                  <circle cx="130" cy="34" r="4" fill="#FF4D00" />
+                </g>
+                <!-- Reverse inner ring -->
+                <g class="svg-spin-rev">
+                  <circle cx="130" cy="110" r="54" fill="none" stroke="#FF4D00" stroke-width="1" stroke-dasharray="18 8 4 8" />
+                  <circle cx="184" cy="110" r="3" fill="#111111" />
+                </g>
+                <!-- Crosshairs -->
+                <line x1="25" y1="110" x2="235" y2="110" stroke="rgba(17,17,17,0.12)" stroke-width="1" />
+                <line x1="130" y1="10" x2="130" y2="210" stroke="rgba(17,17,17,0.12)" stroke-width="1" />
+                <!-- Center Readout -->
+                <circle cx="130" cy="110" r="32" fill="#111111" />
+                <text x="130" y="106" text-anchor="middle" fill="#FF4D00" font-family="JetBrains Mono" font-size="13" font-weight="700">₹13.11</text>
+                <text x="130" y="121" text-anchor="middle" fill="#F6F4EE" font-family="JetBrains Mono" font-size="8" letter-spacing="1.5">CRORE FY26</text>
+              </svg>
             </div>
-            <h3 class="mt-4 text-lg font-bold text-slate-900">PaathAi (Pitch Deck)</h3>
-            <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
-              AI- and psychometric-based youth career profiling and job-matching platform built for startup/hackathon submissions&mdash;covering product concept, financial model, and brand identity.
-            </p>
-            <div class="mt-6 pt-4 border-t border-slate-100">
-              <span class="text-xs font-medium text-slate-500">Product Strategy &bull; Financial Modeling</span>
-            </div>
-          </article>
 
-          <!-- Project 3: Maldives Seaplane Market Study -->
-          <article class="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:border-indigo-200 hover:shadow-md">
-            <div class="flex items-center justify-between">
-              <span class="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">Market Research &bull; Deck</span>
+            <!-- Live System Status Metadata -->
+            <div class="mt-8 space-y-3 font-mono text-[11px] uppercase">
+              <div class="flex items-center justify-between pb-2.5 hairline-b">
+                <span class="text-inkSoft">EXPERIENCE</span>
+                <span class="font-bold text-ink">3.5+ YEARS</span>
+              </div>
+              <div class="flex items-center justify-between pb-2.5 hairline-b">
+                <span class="text-inkSoft">TENDERS EXECUTED</span>
+                <span class="font-bold text-ink">80+ RFPS (EPROC/KPPP)</span>
+              </div>
+              <div class="flex items-center justify-between pb-2.5 hairline-b">
+                <span class="text-inkSoft">CURRENT ROLE</span>
+                <span class="font-bold text-ink">SENIOR ANALYST</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-inkSoft">AVAILABILITY</span>
+                <span class="inline-flex items-center gap-1.5 font-bold text-signal">
+                  <span class="h-1.5 w-1.5 bg-signal blink-dot"></span>
+                  OPEN FOR PM / BIZOPS
+                </span>
+              </div>
             </div>
-            <h3 class="mt-4 text-lg font-bold text-slate-900">Maldives Seaplane Market Study</h3>
-            <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
-              Field research and executive presentation on seaplane operations conducted during a corporate experiential learning trip&mdash;synthesizing operational, pricing, and market insights for leadership.
-            </p>
-            <div class="mt-6 pt-4 border-t border-slate-100">
-              <span class="text-xs font-medium text-slate-500">Field Research &bull; Executive Synthesis</span>
-            </div>
-          </article>
+          </div>
+
         </div>
       </div>
     </section>
 
-    <!-- Skills & Tools Grid -->
-    <section id="skills" class="border-t border-slate-200 bg-white py-16 sm:py-20">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl">
-          <p class="text-xs font-bold uppercase tracking-wider text-indigo-600">Capabilities</p>
-          <h2 class="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Skills &amp; Tools</h2>
+    <!-- KINETIC MARQUEE TICKER -->
+    <div class="marquee-wrap w-full overflow-hidden bg-ink py-3.5 text-paper hairline-b no-print">
+      <div class="marquee-track font-mono text-xs font-semibold tracking-[0.14em] uppercase sm:text-sm">
+        <div class="flex items-center gap-8 pr-8">
+          <span>80+ TENDERS EXECUTED</span><span class="text-signal">//</span>
+          <span>₹13.11 CR FY25–26 VOLUME</span><span class="text-signal">//</span>
+          <span>223 INVOICES</span><span class="text-signal">//</span>
+          <span>₹1.16 CR BANK GUARANTEES</span><span class="text-signal">//</span>
+          <span>KEKA HRMS ROLLOUT</span><span class="text-signal">//</span>
+          <span>B.E. CSE</span><span class="text-signal">//</span>
+          <span>BENGALURU</span><span class="text-signal">//</span>
+        </div>
+        <div class="flex items-center gap-8 pr-8" aria-hidden="true">
+          <span>80+ TENDERS EXECUTED</span><span class="text-signal">//</span>
+          <span>₹13.11 CR FY25–26 VOLUME</span><span class="text-signal">//</span>
+          <span>223 INVOICES</span><span class="text-signal">//</span>
+          <span>₹1.16 CR BANK GUARANTEES</span><span class="text-signal">//</span>
+          <span>KEKA HRMS ROLLOUT</span><span class="text-signal">//</span>
+          <span>B.E. CSE</span><span class="text-signal">//</span>
+          <span>BENGALURU</span><span class="text-signal">//</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SELECTED WORK: Asymmetric Editorial Case Studies -->
+    <section id="work" class="py-16 sm:py-24 reveal">
+      <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+        <div class="flex flex-col gap-6 pb-10 hairline-b lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p class="font-mono text-xs font-semibold tracking-widest text-signal uppercase">[ 01 — SELECTED WORK ]</p>
+            <h2 class="mt-3 font-display text-3xl font-bold tracking-tight uppercase sm:text-5xl">
+              Case Studies
+            </h2>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div class="flex flex-wrap gap-2 no-print" id="filter-bar">
+            <button data-filter="ALL" class="filter-pill active border border-ink px-3.5 py-2 font-mono text-[11px] font-semibold tracking-wider uppercase transition-colors">ALL</button>
+            <button data-filter="OPERATIONS" class="filter-pill border border-ink/30 bg-paper px-3.5 py-2 font-mono text-[11px] font-semibold tracking-wider uppercase transition-colors hover:border-ink">OPERATIONS</button>
+            <button data-filter="FINANCE" class="filter-pill border border-ink/30 bg-paper px-3.5 py-2 font-mono text-[11px] font-semibold tracking-wider uppercase transition-colors hover:border-ink">FINANCE</button>
+            <button data-filter="AUTOMATION" class="filter-pill border border-ink/30 bg-paper px-3.5 py-2 font-mono text-[11px] font-semibold tracking-wider uppercase transition-colors hover:border-ink">AUTOMATION</button>
+            <button data-filter="STRATEGY" class="filter-pill border border-ink/30 bg-paper px-3.5 py-2 font-mono text-[11px] font-semibold tracking-wider uppercase transition-colors hover:border-ink">STRATEGY</button>
+          </div>
+        </div>
+
+        <!-- Asymmetric Editorial Grid -->
+        <div id="case-grid" class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </section>
+
+    <!-- DARK CONTRAST BAND: Interactive Financial Impact & Keka Timeline -->
+    <section id="systems" class="w-full bg-ink py-16 text-paper sm:py-24 reveal">
+      <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
+
+          <!-- Left: Animated Financial Breakdown -->
+          <div class="lg:col-span-7">
+            <p class="font-mono text-xs font-semibold tracking-widest text-signal uppercase">[ 02 — SYSTEMS &amp; SCALE ]</p>
+            <h2 class="mt-3 font-display text-3xl font-bold tracking-tight uppercase sm:text-5xl">
+              FY 2025–26 Financial Operations
+            </h2>
+            <p class="mt-4 max-w-xl text-sm leading-relaxed text-paper/70 sm:text-base">
+              Volume executed across Black Brix (Kalinth Advisors Pvt. Ltd.) — 223 invoices, 25 credit notes, multi-state GST compliance, and bank facility enhancement.
+            </p>
+
+            <div class="mt-10 space-y-7">
+              <!-- Bar 1 -->
+              <div>
+                <div class="flex items-baseline justify-between font-mono text-xs uppercase sm:text-sm">
+                  <span class="text-paper/85">Annual Invoicing (223 Invoices)</span>
+                  <span class="text-lg font-bold text-paper">₹13.11 Cr</span>
+                </div>
+                <div class="mt-2.5 h-3 w-full bg-paper/15">
+                  <div class="data-bar-fill h-full bg-signal" style="--target: 100%;" data-width="100%"></div>
+                </div>
+              </div>
+
+              <!-- Bar 2 -->
+              <div>
+                <div class="flex items-baseline justify-between font-mono text-xs uppercase sm:text-sm">
+                  <span class="text-paper/85">SBI Loan Limit Enhancement</span>
+                  <span class="text-lg font-bold text-paper">₹2.00 Cr</span>
+                </div>
+                <div class="mt-2.5 h-3 w-full bg-paper/15">
+                  <div class="data-bar-fill h-full bg-paper" style="--target: 32%;" data-width="32%"></div>
+                </div>
+              </div>
+
+              <!-- Bar 3 -->
+              <div>
+                <div class="flex items-baseline justify-between font-mono text-xs uppercase sm:text-sm">
+                  <span class="text-paper/85">Bank Guarantees Managed</span>
+                  <span class="text-lg font-bold text-paper">₹1.16 Cr</span>
+                </div>
+                <div class="mt-2.5 h-3 w-full bg-paper/15">
+                  <div class="data-bar-fill h-full bg-signal/80" style="--target: 22%;" data-width="22%"></div>
+                </div>
+              </div>
+
+              <!-- Bar 4 -->
+              <div>
+                <div class="flex items-baseline justify-between font-mono text-xs uppercase sm:text-sm">
+                  <span class="text-paper/85">Credit Notes (25 Notes)</span>
+                  <span class="text-lg font-bold text-paper">₹0.79 Cr</span>
+                </div>
+                <div class="mt-2.5 h-3 w-full bg-paper/15">
+                  <div class="data-bar-fill h-full bg-paper/65" style="--target: 14%;" data-width="14%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Keka HRMS Rollout Sequence -->
+          <div class="border-t border-paper/20 pt-10 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+            <div class="flex items-center justify-between pb-4 border-b border-paper/20">
+              <span class="font-mono text-xs font-semibold tracking-wider text-paper/75 uppercase">Keka HRMS ("Brixter")</span>
+              <span class="border border-signal px-2 py-0.5 font-mono text-[10px] font-bold text-signal uppercase">Live Rollout</span>
+            </div>
+
+            <div class="mt-7 space-y-6">
+              <div class="flex gap-4">
+                <span class="font-mono text-xs font-bold text-signal">01</span>
+                <div>
+                  <h3 class="font-display text-base font-bold uppercase">Data Ingestion &amp; Cleanup</h3>
+                  <p class="mt-1 text-xs leading-relaxed text-paper/70">Consolidated fragmented spreadsheets into clean master records with statutory field validation.</p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <span class="font-mono text-xs font-bold text-signal">02</span>
+                <div>
+                  <h3 class="font-display text-base font-bold uppercase">Workflow &amp; Policy Engine</h3>
+                  <p class="mt-1 text-xs leading-relaxed text-paper/70">Configured attendance rules, leave accruals, approval chains, and internal helpdesk routing.</p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <span class="font-mono text-xs font-bold text-signal">03</span>
+                <div>
+                  <h3 class="font-display text-base font-bold uppercase">Controlled Pilot &amp; QA</h3>
+                  <p class="mt-1 text-xs leading-relaxed text-paper/70">Stress-tested payroll cutoffs and edge cases with a pilot group prior to full cutover.</p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <span class="font-mono text-xs font-bold text-signal">04</span>
+                <div>
+                  <h3 class="font-display text-base font-bold uppercase">Workshops &amp; Handover</h3>
+                  <p class="mt-1 text-xs leading-relaxed text-paper/70">Trained employees across teams and delivered self-serve SOPs for independent daily operations.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- INDEPENDENT BUILDS (Bento-Editorial Strip) -->
+    <section id="builds" class="py-16 sm:py-24 reveal">
+      <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+        <div class="pb-10 hairline-b">
+          <p class="font-mono text-xs font-semibold tracking-widest text-signal uppercase">[ 03 — INDEPENDENT BUILDS ]</p>
+          <h2 class="mt-3 font-display text-3xl font-bold tracking-tight uppercase sm:text-5xl">
+            Projects &amp; Research
+          </h2>
         </div>
 
         <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-          <!-- Column 1 -->
-          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
-            <h3 class="text-sm font-bold uppercase tracking-wide text-slate-900">Project &amp; Operations</h3>
-            <ul class="mt-4 space-y-2.5 text-sm text-slate-700">
-              <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-indigo-600"></span>Project Planning</li>
-              <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-indigo-600"></span>SOPs &amp; Playbooks</li>
-              <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-indigo-600"></span>Stakeholder Management</li>
-              <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-indigo-600"></span>Bid / RFP Lifecycle</li>
-              <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-indigo-600"></span>Change Management</li>
-              <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-indigo-600"></span>Multi-State Compliance</li>
-            </ul>
-          </div>
-
-          <!-- Column 2 -->
-          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
-            <h3 class="text-sm font-bold uppercase tracking-wide text-slate-900">Data &amp; Automation</h3>
-            <ul class="mt-4 space-y-2.5 text-sm text-slate-700">
-              <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-indigo-600"></span>Excel / Google Sheets (Advanced)</li>
-              <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-indigo-600"></span>Google Apps Script</li>
-              <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-indigo-600"></span>Python</li>
-              <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-indigo-600"></span>SQL</li>
-              <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-indigo-600"></span>GitHub Actions</li>
-              <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-indigo-600"></span>Automated Reporting</li>
-            </ul>
-          </div>
-
-          <!-- Column 3 -->
-          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
-            <h3 class="text-sm font-bold uppercase tracking-wide text-slate-900">Platforms &amp; Systems</h3>
-            <ul class="mt-4 space-y-2.5 text-sm text-slate-700">
-              <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-indigo-600"></span>Keka HRMS</li>
-              <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-indigo-600"></span>e-Procurement / KPPP</li>
-              <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-indigo-600"></span>Google Workspace Admin</li>
-              <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-indigo-600"></span>WordPress</li>
-              <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-indigo-600"></span>M1xchange</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact / CTA Footer Section -->
-    <section id="contact" class="bg-slate-900 text-white">
-      <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-        <div class="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
-          <div class="max-w-2xl">
-            <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              Looking for an operator who builds structure and automates the bottlenecks?
-            </h2>
-            <p class="mt-3 flex items-center gap-2 text-sm text-slate-300">
-              <svg class="h-4 w-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
-              Bengaluru, Karnataka, India
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-3 no-print">
-            <a href="https://github.com/kalaiselvanfl-boop" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-indigo-500">
-              GitHub Profile
+          <!-- Build 1 -->
+          <article class="flex h-full flex-col justify-between border border-ink bg-paper p-7 transition-colors hover:bg-white">
+            <div>
+              <div class="flex items-center justify-between font-mono text-[11px] uppercase">
+                <span class="font-bold text-signal">PYTHON // ACTIONS</span>
+                <span class="text-inkSoft">01</span>
+              </div>
+              <h3 class="mt-5 font-display text-2xl font-bold uppercase">JobHunterGlobal</h3>
+              <p class="mt-3 text-sm leading-relaxed text-inkSoft">
+                Python-based automated job-search bot (<code class="font-mono text-xs text-ink">job_bot.py</code>, <code class="font-mono text-xs text-ink">job_sources.py</code>) orchestrated via GitHub Actions for continuous opportunity tracking.
+              </p>
+            </div>
+            <a href="https://github.com/kalaiselvanfl-boop/JobHunterGlobal" target="_blank" rel="noopener noreferrer" class="mt-8 inline-flex items-center justify-between border-t border-ink/20 pt-4 font-mono text-xs font-bold uppercase transition-colors hover:text-signal">
+              <span>github.com/kalaiselvanfl-boop</span>
+              <span>↗</span>
             </a>
-            <button id="copy-link-btn" type="button" class="inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-800 px-5 py-3 text-sm font-semibold text-slate-100 transition-all hover:border-slate-500 hover:bg-slate-700">
-              Copy Link
-            </button>
-            <button onclick="window.print()" type="button" class="inline-flex items-center justify-center rounded-xl border border-slate-700 bg-transparent px-5 py-3 text-sm font-semibold text-slate-200 transition-all hover:border-slate-500 hover:bg-slate-800">
-              Print to PDF
-            </button>
-          </div>
-        </div>
-        <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-8 text-xs text-slate-400 sm:flex-row">
-          <p>&copy; 2026 Kalaiselvan S</p>
-          <p>Operations &bull; Project Delivery &bull; Process Automation</p>
+          </article>
+
+          <!-- Build 2 -->
+          <article class="flex h-full flex-col justify-between border border-ink bg-paper p-7 transition-colors hover:bg-white">
+            <div>
+              <div class="flex items-center justify-between font-mono text-[11px] uppercase">
+                <span class="font-bold text-ink">STRATEGY // DECK</span>
+                <span class="text-inkSoft">02</span>
+              </div>
+              <h3 class="mt-5 font-display text-2xl font-bold uppercase">PaathAi</h3>
+              <p class="mt-3 text-sm leading-relaxed text-inkSoft">
+                AI- and psychometric-based youth career profiling platform. Delivered full pitch deck, financial model, go-to-market positioning, and brand identity.
+              </p>
+            </div>
+            <div class="mt-8 border-t border-ink/20 pt-4 font-mono text-xs font-semibold text-inkSoft uppercase">
+              Product Thinking &bull; Financial Modeling
+            </div>
+          </article>
+
+          <!-- Build 3 -->
+          <article class="flex h-full flex-col justify-between border border-ink bg-paper p-7 transition-colors hover:bg-white">
+            <div>
+              <div class="flex items-center justify-between font-mono text-[11px] uppercase">
+                <span class="font-bold text-ink">RESEARCH // OPS</span>
+                <span class="text-inkSoft">03</span>
+              </div>
+              <h3 class="mt-5 font-display text-2xl font-bold uppercase">Maldives Seaplane Study</h3>
+              <p class="mt-3 text-sm leading-relaxed text-inkSoft">
+                Field research and executive presentation on seaplane operations—synthesizing fleet logistics, market structure, and operational observations.
+              </p>
+            </div>
+            <div class="mt-8 border-t border-ink/20 pt-4 font-mono text-xs font-semibold text-inkSoft uppercase">
+              Field Research &bull; Executive Synthesis
+            </div>
+          </article>
         </div>
       </div>
     </section>
+
+    <!-- TOOLKIT & CAPABILITIES MATRIX -->
+    <section class="py-14 hairline-t reveal">
+      <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+        <p class="font-mono text-xs font-semibold tracking-widest text-signal uppercase">[ 04 — TOOLKIT &amp; CAPABILITIES ]</p>
+        <div class="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
+          <div class="border-t-2 border-ink pt-5">
+            <h3 class="font-display text-lg font-bold uppercase">Operations &amp; Delivery</h3>
+            <ul class="mt-4 space-y-2 font-mono text-xs text-inkSoft">
+              <li>— Bid / RFP Lifecycle (eProc &amp; KPPP)</li>
+              <li>— SOP Design &amp; Change Management</li>
+              <li>— Multi-State GST &amp; Trade Finance</li>
+              <li>— Cross-Functional Stakeholder Ops</li>
+            </ul>
+          </div>
+          <div class="border-t-2 border-signal pt-5">
+            <h3 class="font-display text-lg font-bold uppercase">Data &amp; Automation</h3>
+            <ul class="mt-4 space-y-2 font-mono text-xs text-inkSoft">
+              <li>— Excel / Sheets (LET, XLOOKUP, ARRAYFORMULA)</li>
+              <li>— Google Apps Script Workflows</li>
+              <li>— Python Automation &amp; SQL</li>
+              <li>— GitHub Actions CI Pipelines</li>
+            </ul>
+          </div>
+          <div class="border-t-2 border-ink pt-5">
+            <h3 class="font-display text-lg font-bold uppercase">Platforms</h3>
+            <ul class="mt-4 space-y-2 font-mono text-xs text-inkSoft">
+              <li>— Keka HRMS ("Brixter")</li>
+              <li>— e-Procurement / KPPP Portals</li>
+              <li>— Google Workspace Admin</li>
+              <li>— M1xchange &amp; WordPress</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOLD EDITORIAL FOOTER / CONTACT -->
+    <footer id="contact" class="w-full bg-paperDark py-16 hairline-t sm:py-24">
+      <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+        <p class="font-mono text-xs font-semibold tracking-widest text-signal uppercase">[ 05 — CONTACT ]</p>
+        <h2 class="mt-4 font-display text-[3rem] font-bold leading-[0.9] tracking-[-0.04em] uppercase sm:text-[5rem] lg:text-[6.5rem]">
+          LET’S <span class="text-signal">BUILD.</span>
+        </h2>
+
+        <div class="mt-12 flex flex-wrap items-center gap-3 no-print">
+          <a href="mailto:your.email@example.com" class="btn-editorial border border-ink bg-ink px-6 py-3.5 font-mono text-xs font-semibold tracking-wider text-paper uppercase">
+            your.email@example.com ↗
+          </a>
+          <a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer" class="btn-editorial border border-ink bg-paper px-6 py-3.5 font-mono text-xs font-semibold tracking-wider text-ink uppercase">
+            LINKEDIN ↗
+          </a>
+          <a href="https://github.com/kalaiselvanfl-boop" target="_blank" rel="noopener noreferrer" class="btn-editorial border border-ink bg-paper px-6 py-3.5 font-mono text-xs font-semibold tracking-wider text-ink uppercase">
+            GITHUB ↗
+          </a>
+          <button onclick="window.print()" type="button" class="btn-editorial border border-ink/40 bg-transparent px-6 py-3.5 font-mono text-xs font-semibold tracking-wider text-ink uppercase">
+            PRINT / SAVE PDF
+          </button>
+        </div>
+
+        <div class="mt-16 flex flex-col items-start justify-between gap-3 pt-6 font-mono text-[11px] text-inkSoft uppercase hairline-t sm:flex-row sm:items-center">
+          <span>© 2026 KALAISELVAN S — BENGALURU, INDIA</span>
+          <span>PROJECT MANAGEMENT // BIZOPS // AUTOMATION</span>
+        </div>
+      </div>
+    </footer>
   </main>
 
-  <!-- Case Study Detail Modal -->
-  <div id="case-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
-      <div class="flex items-start justify-between border-b border-slate-100 px-6 py-5">
+  <!-- EDITORIAL CASE STUDY DETAIL MODAL -->
+  <div id="case-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/75 p-4 backdrop-blur-sm no-print" role="dialog" aria-modal="true">
+    <div class="w-full max-w-3xl border border-ink bg-paper shadow-2xl">
+      <div class="flex items-start justify-between border-b border-ink px-6 py-5 sm:px-8">
         <div>
-          <span id="modal-category" class="inline-block rounded-md bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700"></span>
-          <h3 id="modal-title" class="mt-2 text-xl font-bold text-slate-900"></h3>
+          <span id="modal-tag" class="font-mono text-[11px] font-bold tracking-wider text-signal uppercase"></span>
+          <h3 id="modal-title" class="mt-1.5 font-display text-2xl font-bold uppercase sm:text-3xl"></h3>
         </div>
-        <button id="modal-close-btn" type="button" aria-label="Close modal" class="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700">
-          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+        <button id="modal-close" type="button" aria-label="Close modal" class="border border-ink p-2 font-mono text-xs font-bold transition-colors hover:bg-signal hover:border-signal hover:text-white">
+          ESC ✕
         </button>
       </div>
-      <div class="space-y-5 px-6 py-6 text-sm leading-relaxed text-slate-700">
+      <div class="space-y-6 px-6 py-7 sm:px-8">
         <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Problem</h4>
-          <p id="modal-problem" class="mt-1.5 text-slate-800"></p>
+          <h4 class="font-mono text-[11px] font-bold tracking-widest text-inkSoft uppercase">01 // Problem</h4>
+          <p id="modal-problem" class="mt-2 text-sm leading-relaxed text-ink sm:text-base"></p>
         </div>
         <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Action</h4>
-          <p id="modal-action" class="mt-1.5 text-slate-800"></p>
+          <h4 class="font-mono text-[11px] font-bold tracking-widest text-inkSoft uppercase">02 // Action</h4>
+          <p id="modal-action" class="mt-2 text-sm leading-relaxed text-ink sm:text-base"></p>
         </div>
-        <div class="rounded-xl border border-emerald-200/80 bg-emerald-50/60 p-4">
-          <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-800">Outcome</h4>
-          <p id="modal-outcome" class="mt-1.5 font-medium text-emerald-950"></p>
+        <div class="border border-ink bg-ink p-5 text-paper">
+          <h4 class="font-mono text-[11px] font-bold tracking-widest text-signal uppercase">03 // Outcome</h4>
+          <p id="modal-outcome" class="mt-2 text-sm font-medium leading-relaxed sm:text-base"></p>
         </div>
-      </div>
-      <div class="flex justify-end border-t border-slate-100 bg-slate-50 px-6 py-3.5">
-        <button id="modal-done-btn" type="button" class="rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-600">Close</button>
+        <div class="flex flex-wrap items-center gap-2 pt-2" id="modal-tools"></div>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white shadow-lg no-print">
-    Portfolio link copied to clipboard!
-  </div>
-
   <script>
-    const caseStudies = [
+    // 1. Live Bengaluru IST Clock
+    function updateClock() {
+      const now = new Date();
+      const istTime = now.toLocaleTimeString('en-GB', {
+        timeZone: 'Asia/Kolkata',
+        hour12: false,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+      const label = `BLR ${istTime} IST`;
+      const desktop = document.getElementById('blr-clock');
+      const mobile = document.getElementById('blr-clock-mobile');
+      if (desktop) desktop.textContent = label;
+      if (mobile) mobile.textContent = label;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // 2. Mobile Navigation Toggle
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    mobileToggle.addEventListener('click', () => mobileDrawer.classList.toggle('hidden'));
+    mobileDrawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileDrawer.classList.add('hidden')));
+
+    // 3. Interactive Canvas Operations Network (Hero)
+    (function initHeroCanvas() {
+      const canvas = document.getElementById('ops-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width, height, nodes = [];
+      const mouse = { x: -9999, y: -9999 };
+
+      function resize() {
+        width = canvas.width = canvas.parentElement.offsetWidth;
+        height = canvas.height = canvas.parentElement.offsetHeight;
+        const count = Math.min(48, Math.max(22, Math.floor((width * height) / 24000)));
+        nodes = Array.from({ length: count }, (_, i) => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          r: i % 5 === 0 ? 3.5 : 2,
+          accent: i % 5 === 0
+        }));
+      }
+
+      window.addEventListener('resize', resize);
+      canvas.parentElement.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+      });
+      canvas.parentElement.addEventListener('mouseleave', () => {
+        mouse.x = -9999;
+        mouse.y = -9999;
+      });
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+
+          if (n.x < 0 || n.x > width) n.vx *= -1;
+          if (n.y < 0 || n.y > height) n.vy *= -1;
+
+          // Subtle mouse repulsion
+          const dx = n.x - mouse.x;
+          const dy = n.y - mouse.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 110 && dist > 0) {
+            n.x += (dx / dist) * 0.8;
+            n.y += (dy / dist) * 0.8;
+          }
+
+          // Connect nearby nodes
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const d = Math.hypot(n.x - m.x, n.y - m.y);
+            if (d < 150) {
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.strokeStyle = (n.accent || m.accent)
+                ? `rgba(255, 77, 0, ${(1 - d / 150) * 0.25})`
+                : `rgba(17, 17, 17, ${(1 - d / 150) * 0.14})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = n.accent ? '#FF4D00' : 'rgba(17,17,17,0.55)';
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      draw();
+    })();
+
+    // 4. Case Studies Data with Custom Animated Inline SVG Artwork
+    const cases = [
       {
         id: 'hris',
+        index: '01',
+        category: 'OPERATIONS',
+        tags: ['OPERATIONS', 'STRATEGY'],
         title: 'Enterprise HRIS Rollout (Keka / "Brixter")',
-        category: 'Change Management & Systems',
-        summary: 'Consolidated disconnected spreadsheets across finance, HR, and operations into a standardized company-wide HRIS.',
+        summary: 'Data ingestion, attendance & leave workflows, helpdesk setup, and company-wide employee workshops.',
         problem: 'Disconnected spreadsheets across finance, HR, and operations with undefined approval chains and state-wise compliance cutoffs.',
-        action: 'Mapped core workflows with functional leads, defined data schemas, ran a single-unit pilot, set up helpdesk and attendance regularization workshops, and built validation checks before scaling company-wide.',
-        outcome: 'Smooth company-wide rollout, standardized SOPs teams run independently, and real-time workforce/compliance visibility for leadership.',
-        metric: 'Company-wide Rollout'
+        action: 'Handled end-to-end data ingestion, configured attendance/leave workflows and helpdesk ticketing, piloted with one unit, and led employee workshops across teams before full launch.',
+        outcome: 'Smooth company-wide rollout, standardized SOPs teams run independently, and real-time workforce visibility for leadership.',
+        tools: ['Keka HRMS', 'SOP Playbooks', 'Change Management', 'Data Validation'],
+        svg: `
+          <svg viewBox="0 0 240 160" class="h-full w-full">
+            <rect width="240" height="160" fill="#111111"/>
+            <path d="M40 80 L120 40 L200 80 L120 120 Z" fill="none" stroke="rgba(246,244,238,0.22)" stroke-width="1"/>
+            <line class="svg-dash" x1="40" y1="80" x2="120" y2="80" stroke="#FF4D00" stroke-width="1.5"/>
+            <line class="svg-dash" x1="120" y1="80" x2="200" y2="80" stroke="#F6F4EE" stroke-width="1.5"/>
+            <line class="svg-dash" x1="120" y1="40" x2="120" y2="120" stroke="#FF4D00" stroke-width="1.5"/>
+            <circle class="svg-pulse" cx="40" cy="80" r="6" fill="#F6F4EE"/>
+            <circle class="svg-pulse" cx="200" cy="80" r="6" fill="#F6F4EE"/>
+            <circle class="svg-pulse" cx="120" cy="40" r="5" fill="#FF4D00"/>
+            <circle class="svg-pulse" cx="120" cy="120" r="5" fill="#FF4D00"/>
+            <rect x="104" y="64" width="32" height="32" fill="#FF4D00"/>
+            <text x="120" y="84" text-anchor="middle" fill="#111111" font-family="JetBrains Mono" font-size="9" font-weight="700">HR</text>
+          </svg>
+        `
       },
       {
         id: 'finance',
-        title: 'FY 2025–26 Finance & Trade Finance Operations',
-        category: 'Financial Ops & Compliance',
-        summary: 'Oversaw ₹13.11 Cr in annual invoicing, ₹1.16 Cr in Bank Guarantees, SBI facility enhancement, and multi-state GST compliance.',
-        problem: 'High-volume invoicing, multi-state GST compliance, and bank facility tracking requiring strict reconciliation and deadline discipline.',
-        action: 'Managed 223 invoices (₹13.11 Cr incl. GST), 25 credit notes (₹0.79 Cr), ₹1.16 Cr in Bank Guarantees, SBI loan limit enhancement to ₹2 Cr, M1xchange invoice discounting, and TDS filings (Sections 194C/H/I/J).',
-        outcome: 'Zero major audit discrepancies and full closure of two long-standing GST notices.',
-        metric: '₹13.11 Cr Overseen'
+        index: '02',
+        category: 'FINANCE',
+        tags: ['FINANCE', 'OPERATIONS'],
+        title: 'FY 2025–26 Finance & Trade Finance',
+        summary: '223 invoices (₹13.11 Cr), 25 credit notes (₹0.79 Cr), ₹1.16 Cr Bank Guarantees, ₹2 Cr SBI limit enhancement, GST compliance.',
+        problem: 'High-volume invoicing, multi-state GST compliance, and bank facility tracking demanding audit-grade reconciliation and deadline discipline.',
+        action: 'Managed 223 invoices (₹13.11 Cr), 25 credit notes (₹0.79 Cr), ₹1.16 Cr in Bank Guarantees, SBI loan limit enhancement (₹2 Cr), multi-state GST filings, and bank/leadership coordination.',
+        outcome: 'Clean audit readiness, expanded working-capital facility, and full closure of two GST notices.',
+        tools: ['Trade Finance', 'Bank Guarantees', 'Multi-State GST', 'SBI Facility'],
+        svg: `
+          <svg viewBox="0 0 240 160" class="h-full w-full">
+            <rect width="240" height="160" fill="#111111"/>
+            <line x1="30" y1="130" x2="210" y2="130" stroke="rgba(246,244,238,0.28)" stroke-width="1"/>
+            <line x1="30" y1="95" x2="210" y2="95" stroke="rgba(246,244,238,0.12)" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="30" y1="60" x2="210" y2="60" stroke="rgba(246,244,238,0.12)" stroke-width="1" stroke-dasharray="3 3"/>
+            <rect class="svg-bar" x="48" y="34" width="24" height="96" fill="#FF4D00" style="animation-delay:0s"/>
+            <rect class="svg-bar" x="88" y="72" width="24" height="58" fill="#F6F4EE" style="animation-delay:0.4s"/>
+            <rect class="svg-bar" x="128" y="88" width="24" height="42" fill="#FF4D00" opacity="0.75" style="animation-delay:0.8s"/>
+            <rect class="svg-bar" x="168" y="102" width="24" height="28" fill="#F6F4EE" opacity="0.6" style="animation-delay:1.2s"/>
+            <text x="60" y="146" text-anchor="middle" fill="#F6F4EE" font-family="JetBrains Mono" font-size="8">13.11</text>
+            <text x="100" y="146" text-anchor="middle" fill="#F6F4EE" font-family="JetBrains Mono" font-size="8">2.00</text>
+            <text x="140" y="146" text-anchor="middle" fill="#F6F4EE" font-family="JetBrains Mono" font-size="8">1.16</text>
+            <text x="180" y="146" text-anchor="middle" fill="#F6F4EE" font-family="JetBrains Mono" font-size="8">0.79</text>
+          </svg>
+        `
       },
       {
         id: 'tenders',
-        title: 'End-to-End Tender & Bid Lifecycle (80+ RFPs)',
-        category: 'Project Delivery & Stakeholder Ops',
-        summary: 'Coordinated multi-team government and enterprise tenders across e-Procurement and KPPP portals from scoping to award.',
-        problem: 'Complex government and enterprise tenders across e-Procurement and KPPP portals with tight submission deadlines and multi-team inputs.',
-        action: 'Coordinated technical, legal, finance, and commercial stakeholders; managed portal submissions, auction tenders, Board Resolutions, Powers of Attorney, and post-award agreement execution.',
+        index: '03',
+        category: 'STRATEGY',
+        tags: ['STRATEGY', 'OPERATIONS'],
+        title: '80+ Tenders & Bid Lifecycle',
+        summary: 'End-to-end scoping, commercial alignment, eProc & KPPP portal submissions, and post-award agreement execution.',
+        problem: 'Complex government and enterprise RFPs across e-Procurement and KPPP portals with strict submission deadlines and cross-functional dependencies.',
+        action: 'Owned scoping, commercial alignment across technical/legal/finance teams, portal submission compliance, and post-award agreement execution.',
         outcome: '80+ tenders delivered end-to-end with repeatable compliance checklists and structured bid tracking.',
-        metric: '80+ Tenders Delivered'
+        tools: ['e-Procurement', 'KPPP Portal', 'RFP Compliance', 'Contract Execution'],
+        svg: `
+          <svg viewBox="0 0 240 160" class="h-full w-full">
+            <rect width="240" height="160" fill="#111111"/>
+            <circle cx="120" cy="80" r="56" fill="none" stroke="rgba(246,244,238,0.18)" stroke-width="1"/>
+            <circle cx="120" cy="80" r="36" fill="none" stroke="rgba(246,244,238,0.22)" stroke-width="1" stroke-dasharray="4 4"/>
+            <circle cx="120" cy="80" r="16" fill="none" stroke="#FF4D00" stroke-width="1"/>
+            <g class="svg-radar">
+              <line x1="120" y1="80" x2="120" y2="24" stroke="#FF4D00" stroke-width="2"/>
+            </g>
+            <circle class="svg-pulse" cx="146" cy="54" r="3.5" fill="#FF4D00"/>
+            <circle class="svg-pulse" cx="92" cy="96" r="3" fill="#F6F4EE"/>
+            <circle class="svg-pulse" cx="152" cy="108" r="2.5" fill="#F6F4EE"/>
+            <text x="16" y="24" fill="#FF4D00" font-family="JetBrains Mono" font-size="9" font-weight="700">80+ RFPS</text>
+          </svg>
+        `
       },
       {
         id: 'automation',
-        title: 'Operational Automation Suite (Apps Script, Excel & Python)',
-        category: 'Process Automation',
-        summary: 'Automated payment follow-ups, Bank Guarantee expiry alerts, and executive trackers using Google Apps Script and advanced Sheets formulas.',
-        problem: 'Manual payment follow-ups, Bank Guarantee expiry tracking, and repetitive reporting creating bottlenecks.',
-        action: 'Built automated payment confirmation email generators, BG expiry alerts, and WhatsApp follow-up drafts using Google Apps Script, paired with advanced Excel/Sheets formulas (LET, XLOOKUP, SUMIFS, ARRAYFORMULA).',
+        index: '04',
+        category: 'AUTOMATION',
+        tags: ['AUTOMATION', 'OPERATIONS'],
+        title: 'Operational Automation Suite',
+        summary: 'Apps Script, Excel (LET, XLOOKUP, ARRAYFORMULA), Python bots — payment confirmations, BG alerts, WhatsApp drafts.',
+        problem: 'Manual payment follow-ups, Bank Guarantee expiry tracking, and repetitive reporting creating bottlenecks and risk of missed deadlines.',
+        action: 'Built automated payment confirmation emails, BG expiry alerts, and WhatsApp follow-up drafts in Apps Script/Python, paired with advanced formulas (LET, XLOOKUP, ARRAYFORMULA).',
         outcome: 'Faster turnaround times, proactive expiry alerts, and reduced manual reconciliation errors.',
-        metric: 'Zero Missed Alerts'
+        tools: ['Google Apps Script', 'Excel / Sheets', 'Python', 'WhatsApp Workflows'],
+        svg: `
+          <svg viewBox="0 0 240 160" class="h-full w-full">
+            <rect width="240" height="160" fill="#111111"/>
+            <path class="svg-dash" d="M24 44 L88 44 L112 80 L156 80 L180 44 L216 44" fill="none" stroke="#FF4D00" stroke-width="2"/>
+            <path class="svg-dash" d="M24 116 L88 116 L112 80 L156 80 L180 116 L216 116" fill="none" stroke="#F6F4EE" stroke-width="1.5"/>
+            <rect x="18" y="38" width="12" height="12" fill="#F6F4EE"/>
+            <rect x="18" y="110" width="12" height="12" fill="#F6F4EE"/>
+            <rect x="116" y="70" width="20" height="20" fill="#FF4D00"/>
+            <circle class="svg-pulse" cx="216" cy="44" r="5" fill="#FF4D00"/>
+            <circle class="svg-pulse" cx="216" cy="116" r="5" fill="#F6F4EE"/>
+            <text x="16" y="24" fill="#F6F4EE" font-family="JetBrains Mono" font-size="8" opacity="0.7">AUTO_PIPELINE.PY</text>
+          </svg>
+        `
       }
     ];
 
-    const grid = document.getElementById('case-studies-grid');
-    const modal = document.getElementById('case-modal');
-    const modalCategory = document.getElementById('modal-category');
-    const modalTitle = document.getElementById('modal-title');
-    const modalProblem = document.getElementById('modal-problem');
-    const modalAction = document.getElementById('modal-action');
-    const modalOutcome = document.getElementById('modal-outcome');
-
-    function renderCaseStudies(filter = 'all') {
-      const filtered = filter === 'all' ? caseStudies : caseStudies.filter(c => c.category === filter);
-      grid.innerHTML = filtered.map(item => `
+    const caseGrid = document.getElementById('case-grid');
+    function renderCases(filter = 'ALL') {
+      const list = filter === 'ALL' ? cases : cases.filter(c => c.tags.includes(filter));
+      caseGrid.innerHTML = list.map(item => `
         <article
-          class="group flex h-full cursor-pointer flex-col rounded-2xl border border-slate-200 bg-slate-50/50 p-6 transition-all hover:border-indigo-300 hover:bg-white hover:shadow-md"
+          class="case-card flex cursor-pointer flex-col border border-ink/25 bg-paper/70"
           data-id="${item.id}"
           tabindex="0"
           role="button"
-          aria-label="Open details for ${item.title}"
+          aria-label="Open case study: ${item.title}"
         >
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="rounded-md bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700">${item.category}</span>
-            <span class="text-xs font-semibold text-slate-500">${item.metric}</span>
+          <div class="h-44 w-full overflow-hidden border-b border-ink/20 bg-ink">
+            ${item.svg}
           </div>
-          <h3 class="mt-4 text-lg font-bold text-slate-900 transition-colors group-hover:text-indigo-700">${item.title}</h3>
-          <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">${item.summary}</p>
-          <div class="mt-5 flex items-center text-xs font-semibold text-slate-900 group-hover:text-indigo-600">
-            View Problem &rarr; Action &rarr; Outcome
-            <svg class="ml-1.5 h-3.5 w-3.5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-            </svg>
+          <div class="flex flex-1 flex-col justify-between p-6 sm:p-7">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs uppercase">
+                <span class="case-index font-bold tracking-wider transition-colors">${item.index} // ${item.category}</span>
+                <span class="case-arrow text-base font-bold">↗</span>
+              </div>
+              <h3 class="mt-3 font-display text-xl font-bold uppercase sm:text-2xl">${item.title}</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-inkSoft">${item.summary}</p>
+            </div>
+            <div class="mt-6 flex items-center justify-between border-t border-ink/15 pt-4 font-mono text-[11px] font-semibold uppercase">
+              <span>Problem → Action → Outcome</span>
+              <span class="text-signal">OPEN BRIEF</span>
+            </div>
           </div>
         </article>
       `).join('');
 
-      grid.querySelectorAll('article').forEach(card => {
-        const openHandler = () => openModal(card.dataset.id);
-        card.addEventListener('click', openHandler);
-        card.addEventListener('keydown', (e) => {
+      caseGrid.querySelectorAll('article').forEach(el => {
+        const open = () => openModal(el.dataset.id);
+        el.addEventListener('click', open);
+        el.addEventListener('keydown', (e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            openHandler();
+            open();
           }
         });
       });
     }
 
+    // Filter Pills
+    document.querySelectorAll('.filter-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        renderCases(pill.dataset.filter);
+      });
+    });
+
+    // Modal Logic
+    const modal = document.getElementById('case-modal');
+    const modalTag = document.getElementById('modal-tag');
+    const modalTitle = document.getElementById('modal-title');
+    const modalProblem = document.getElementById('modal-problem');
+    const modalAction = document.getElementById('modal-action');
+    const modalOutcome = document.getElementById('modal-outcome');
+    const modalTools = document.getElementById('modal-tools');
+
     function openModal(id) {
-      const item = caseStudies.find(c => c.id === id);
+      const item = cases.find(c => c.id === id);
       if (!item) return;
-      modalCategory.textContent = item.category;
+      modalTag.textContent = `${item.index} // ${item.category}`;
       modalTitle.textContent = item.title;
       modalProblem.textContent = item.problem;
       modalAction.textContent = item.action;
       modalOutcome.textContent = item.outcome;
+      modalTools.innerHTML = item.tools.map(t => `<span class="border border-ink/30 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase">${t}</span>`).join('');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       document.body.style.overflow = 'hidden';
@@ -459,58 +955,26 @@
       document.body.style.overflow = '';
     }
 
-    document.getElementById('modal-close-btn').addEventListener('click', closeModal);
-    document.getElementById('modal-done-btn').addEventListener('click', closeModal);
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
-    });
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
 
-    // Category filter interaction
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(b => {
-          b.classList.remove('bg-slate-900', 'text-white');
-          b.classList.add('border', 'border-slate-200', 'bg-slate-50', 'text-slate-700');
-        });
-        btn.classList.add('bg-slate-900', 'text-white');
-        btn.classList.remove('border', 'border-slate-200', 'bg-slate-50', 'text-slate-700');
-        renderCaseStudies(btn.dataset.filter);
+    // Scroll Reveal & Animated Data Bars
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          entry.target.querySelectorAll('.data-bar-fill').forEach(bar => {
+            bar.style.width = bar.dataset.width;
+          });
+          observer.unobserve(entry.target);
+        }
       });
-    });
-
-    // Mobile menu toggle
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    mobileMenuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
-    mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-    });
-
-    // Copy portfolio link using execCommand for iframe compatibility
-    const copyBtn = document.getElementById('copy-link-btn');
-    const toast = document.getElementById('toast');
-    copyBtn.addEventListener('click', () => {
-      const tempInput = document.createElement('input');
-      tempInput.value = window.location.href;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      try {
-        document.execCommand('copy');
-        toast.classList.remove('hidden');
-        setTimeout(() => toast.classList.add('hidden'), 2400);
-      } catch (err) {
-        console.error('Copy failed', err);
-      }
-      document.body.removeChild(tempInput);
-    });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
     // Initial render
-    renderCaseStudies();
+    renderCases();
   </script>
 </body>
 </html>
