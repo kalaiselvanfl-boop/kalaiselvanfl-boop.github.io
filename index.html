@@ -932,113 +932,85 @@
     // 4. Case Studies Data with Custom Animated Inline SVG Artwork
     const cases = [
       {
-        id: 'hris',
+        id: 'infra-berth',
         index: '01',
-        category: 'OPERATIONS',
-        tags: ['OPERATIONS', 'STRATEGY'],
-        title: 'Enterprise HRIS Rollout (Keka / "Brixter")',
-        summary: 'Data ingestion, attendance & leave workflows, helpdesk setup, and company-wide employee workshops.',
-        problem: 'Disconnected spreadsheets across finance, HR, and operations with undefined approval chains and state-wise compliance cutoffs.',
-        action: 'Handled end-to-end data ingestion, configured attendance/leave workflows and helpdesk ticketing, piloted with one unit, and led employee workshops across teams before full launch.',
-        outcome: 'Smooth company-wide rollout, standardized SOPs teams run independently, and real-time workforce visibility for leadership.',
-        tools: ['Keka HRMS', 'SOP Playbooks', 'Change Management', 'Data Validation'],
-        svg: `
-          <svg viewBox="0 0 240 160" class="h-full w-full">
-            <rect width="240" height="160" fill="#111111"/>
-            <path d="M40 80 L120 40 L200 80 L120 120 Z" fill="none" stroke="rgba(246,244,238,0.22)" stroke-width="1"/>
-            <line class="svg-dash" x1="40" y1="80" x2="120" y2="80" stroke="#FF4D00" stroke-width="1.5"/>
-            <line class="svg-dash" x1="120" y1="80" x2="200" y2="80" stroke="#F6F4EE" stroke-width="1.5"/>
-            <line class="svg-dash" x1="120" y1="40" x2="120" y2="120" stroke="#FF4D00" stroke-width="1.5"/>
-            <circle class="svg-pulse" cx="40" cy="80" r="6" fill="#F6F4EE"/>
-            <circle class="svg-pulse" cx="200" cy="80" r="6" fill="#F6F4EE"/>
-            <circle class="svg-pulse" cx="120" cy="40" r="5" fill="#FF4D00"/>
-            <circle class="svg-pulse" cx="120" cy="120" r="5" fill="#FF4D00"/>
-            <rect x="104" y="64" width="32" height="32" fill="#FF4D00"/>
-            <text x="120" y="84" text-anchor="middle" fill="#111111" font-family="JetBrains Mono" font-size="9" font-weight="700">HR</text>
-          </svg>
-        `
+        category: 'STRATEGY',
+        tags: ['STRATEGY', 'OPERATIONS'],
+        title: '4-Berth Infrastructure Transaction Advisory (Karnataka)',
+        summary: 'Pre-tender through tender evaluation documentation, stakeholder coordination, risk tracking, and milestone governance.',
+        problem: 'Complex multi-stakeholder infrastructure transaction requiring strict document control from pre-tender through evaluation.',
+        action: 'Coordinated project documentation, maintained master project trackers, tracked milestones and risks, and managed stakeholder follow-ups across concurrent workstreams.',
+        outcome: 'Seamless transition from pre-tender to evaluation with timely, audit-ready deliverables across all concurrent workstreams.',
+        tools: ['Transaction Advisory', 'PMO Tracking', 'Stakeholder Mgmt', 'Risk Registers'],
+        svg: `<svg viewBox="0 0 320 140" class="w-full h-full"><rect width="320" height="140" fill="#111111"/><g stroke="#2a2a2a" stroke-width="1"><line x1="0" y1="35" x2="320" y2="35"/><line x1="0" y1="70" x2="320" y2="70"/><line x1="0" y1="105" x2="320" y2="105"/><line x1="80" y1="0" x2="80" y2="140"/><line x1="160" y1="0" x2="160" y2="140"/><line x1="240" y1="0" x2="240" y2="140"/></g><rect x="30" y="65" width="50" height="40" fill="none" stroke="#F6F4EE" stroke-width="2"/><rect x="95" y="55" width="50" height="50" fill="none" stroke="#F6F4EE" stroke-width="2"/><rect x="160" y="45" width="50" height="60" fill="none" stroke="#FF4D00" stroke-width="2"/><rect x="225" y="35" width="50" height="70" fill="#FF4D00"/><text x="30" y="25" fill="#F6F4EE" font-family="monospace" font-size="10">4-BERTH // KARNATAKA</text></svg>`
       },
       {
-        id: 'finance',
+        id: 'paradip-port',
         index: '02',
-        category: 'FINANCE',
-        tags: ['FINANCE', 'OPERATIONS'],
-        title: 'FY 2025–26 Finance & Trade Finance',
-        summary: '223 invoices (₹13.11 Cr), 25 credit notes (₹0.79 Cr), ₹1.16 Cr Bank Guarantees, ₹2 Cr SBI limit enhancement, GST compliance.',
-        problem: 'High-volume invoicing, multi-state GST compliance, and bank facility tracking demanding audit-grade reconciliation and deadline discipline.',
-        action: 'Managed 223 invoices (₹13.11 Cr), 25 credit notes (₹0.79 Cr), ₹1.16 Cr in Bank Guarantees, SBI loan limit enhancement (₹2 Cr), multi-state GST filings, and bank/leadership coordination.',
-        outcome: 'Clean audit readiness, expanded working-capital facility, and full closure of two GST notices.',
-        tools: ['Trade Finance', 'Bank Guarantees', 'Multi-State GST', 'SBI Facility'],
-        svg: `
-          <svg viewBox="0 0 240 160" class="h-full w-full">
-            <rect width="240" height="160" fill="#111111"/>
-            <line x1="30" y1="130" x2="210" y2="130" stroke="rgba(246,244,238,0.28)" stroke-width="1"/>
-            <line x1="30" y1="95" x2="210" y2="95" stroke="rgba(246,244,238,0.12)" stroke-width="1" stroke-dasharray="3 3"/>
-            <line x1="30" y1="60" x2="210" y2="60" stroke="rgba(246,244,238,0.12)" stroke-width="1" stroke-dasharray="3 3"/>
-            <rect class="svg-bar" x="48" y="34" width="24" height="96" fill="#FF4D00" style="animation-delay:0s"/>
-            <rect class="svg-bar" x="88" y="72" width="24" height="58" fill="#F6F4EE" style="animation-delay:0.4s"/>
-            <rect class="svg-bar" x="128" y="88" width="24" height="42" fill="#FF4D00" opacity="0.75" style="animation-delay:0.8s"/>
-            <rect class="svg-bar" x="168" y="102" width="24" height="28" fill="#F6F4EE" opacity="0.6" style="animation-delay:1.2s"/>
-            <text x="60" y="146" text-anchor="middle" fill="#F6F4EE" font-family="JetBrains Mono" font-size="8">13.11</text>
-            <text x="100" y="146" text-anchor="middle" fill="#F6F4EE" font-family="JetBrains Mono" font-size="8">2.00</text>
-            <text x="140" y="146" text-anchor="middle" fill="#F6F4EE" font-family="JetBrains Mono" font-size="8">1.16</text>
-            <text x="180" y="146" text-anchor="middle" fill="#F6F4EE" font-family="JetBrains Mono" font-size="8">0.79</text>
-          </svg>
-        `
+        category: 'STRATEGY',
+        tags: ['STRATEGY', 'FINANCE'],
+        title: 'Greenfield Port & SPV Formation (Paradip, Odisha)',
+        summary: 'AoA, MoA, and supporting reports for dry dock & vessel packaging SPV formation, plus kickoff and inception reports.',
+        problem: 'Establishing a compliant SPV structure and land-identification roadmap for greenfield port development in Odisha.',
+        action: 'Assisted in preparing AoA, MoA, and supporting incorporation reports, alongside kickoff presentations and inception reports for land identification.',
+        outcome: 'Delivered structured legal-incorporation and inception documentation ready for leadership and regulatory review.',
+        tools: ['AoA / MoA', 'SPV Structuring', 'Inception Reports', 'PowerPoint'],
+        svg: `<svg viewBox="0 0 320 140" class="w-full h-full"><rect width="320" height="140" fill="#F6F4EE"/><path d="M20,95 Q90,65 160,95 T300,95" fill="none" stroke="#111111" stroke-width="2"/><path d="M20,110 Q90,80 160,110 T300,110" fill="none" stroke="#FF4D00" stroke-width="2"/><polygon points="100,75 160,35 220,75" fill="none" stroke="#111111" stroke-width="2"/><circle cx="160" cy="35" r="5" fill="#FF4D00"/><text x="20" y="25" fill="#111111" font-family="monospace" font-size="10">PARADIP // SPV &amp; PORT</text></svg>`
       },
       {
         id: 'tenders',
         index: '03',
-        category: 'STRATEGY',
-        tags: ['STRATEGY', 'OPERATIONS'],
-        title: '80+ Tenders & Bid Lifecycle',
-        summary: 'End-to-end scoping, commercial alignment, eProc & KPPP portal submissions, and post-award agreement execution.',
-        problem: 'Complex government and enterprise RFPs across e-Procurement and KPPP portals with strict submission deadlines and cross-functional dependencies.',
-        action: 'Owned scoping, commercial alignment across technical/legal/finance teams, portal submission compliance, and post-award agreement execution.',
-        outcome: '80+ tenders delivered end-to-end with repeatable compliance checklists and structured bid tracking.',
-        tools: ['e-Procurement', 'KPPP Portal', 'RFP Compliance', 'Contract Execution'],
-        svg: `
-          <svg viewBox="0 0 240 160" class="h-full w-full">
-            <rect width="240" height="160" fill="#111111"/>
-            <circle cx="120" cy="80" r="56" fill="none" stroke="rgba(246,244,238,0.18)" stroke-width="1"/>
-            <circle cx="120" cy="80" r="36" fill="none" stroke="rgba(246,244,238,0.22)" stroke-width="1" stroke-dasharray="4 4"/>
-            <circle cx="120" cy="80" r="16" fill="none" stroke="#FF4D00" stroke-width="1"/>
-            <g class="svg-radar">
-              <line x1="120" y1="80" x2="120" y2="24" stroke="#FF4D00" stroke-width="2"/>
-            </g>
-            <circle class="svg-pulse" cx="146" cy="54" r="3.5" fill="#FF4D00"/>
-            <circle class="svg-pulse" cx="92" cy="96" r="3" fill="#F6F4EE"/>
-            <circle class="svg-pulse" cx="152" cy="108" r="2.5" fill="#F6F4EE"/>
-            <text x="16" y="24" fill="#FF4D00" font-family="JetBrains Mono" font-size="9" font-weight="700">80+ RFPS</text>
-          </svg>
-        `
+        category: 'OPERATIONS',
+        tags: ['OPERATIONS', 'STRATEGY'],
+        title: '40+ Multi-State Government & Infra Tenders',
+        summary: 'Coordinated and submitted 40+ government and infrastructure tenders across multiple Indian states.',
+        problem: 'High-volume tender deadlines across state e-Procurement portals requiring zero documentation errors.',
+        action: 'Managed proposal coordination, portal workflows, compliance checklists, and cross-functional bid alignment across Indian states.',
+        outcome: '40+ compliant tender submissions delivered on schedule, strengthening the firm’s infrastructure bid pipeline.',
+        tools: ['e-Procurement', 'Proposal Mgmt', 'Bid Coordination', 'Compliance'],
+        svg: `<svg viewBox="0 0 320 140" class="w-full h-full"><rect width="320" height="140" fill="#111111"/><text x="24" y="88" fill="#FF4D00" font-family="sans-serif" font-weight="800" font-size="64">40+</text><line x1="165" y1="30" x2="165" y2="110" stroke="#F6F4EE" stroke-width="1" stroke-dasharray="4 4"/><text x="180" y="60" fill="#F6F4EE" font-family="monospace" font-size="11">MULTI-STATE</text><text x="180" y="80" fill="#F6F4EE" font-family="monospace" font-size="11">GOVT &amp; INFRA</text><text x="180" y="100" fill="#FF4D00" font-family="monospace" font-size="11">TENDERS</text></svg>`
       },
       {
-        id: 'automation',
+        id: 'port-ai',
         index: '04',
         category: 'AUTOMATION',
         tags: ['AUTOMATION', 'OPERATIONS'],
-        title: 'Operational Automation Suite',
-        summary: 'Apps Script, Excel (LET, XLOOKUP, ARRAYFORMULA), Python bots — payment confirmations, BG alerts, WhatsApp drafts.',
-        problem: 'Manual payment follow-ups, Bank Guarantee expiry tracking, and repetitive reporting creating bottlenecks and risk of missed deadlines.',
-        action: 'Built automated payment confirmation emails, BG expiry alerts, and WhatsApp follow-up drafts in Apps Script/Python, paired with advanced formulas (LET, XLOOKUP, ARRAYFORMULA).',
-        outcome: 'Faster turnaround times, proactive expiry alerts, and reduced manual reconciliation errors.',
-        tools: ['Google Apps Script', 'Excel / Sheets', 'Python', 'WhatsApp Workflows'],
-        svg: `
-          <svg viewBox="0 0 240 160" class="h-full w-full">
-            <rect width="240" height="160" fill="#111111"/>
-            <path class="svg-dash" d="M24 44 L88 44 L112 80 L156 80 L180 44 L216 44" fill="none" stroke="#FF4D00" stroke-width="2"/>
-            <path class="svg-dash" d="M24 116 L88 116 L112 80 L156 80 L180 116 L216 116" fill="none" stroke="#F6F4EE" stroke-width="1.5"/>
-            <rect x="18" y="38" width="12" height="12" fill="#F6F4EE"/>
-            <rect x="18" y="110" width="12" height="12" fill="#F6F4EE"/>
-            <rect x="116" y="70" width="20" height="20" fill="#FF4D00"/>
-            <circle class="svg-pulse" cx="216" cy="44" r="5" fill="#FF4D00"/>
-            <circle class="svg-pulse" cx="216" cy="116" r="5" fill="#F6F4EE"/>
-            <text x="16" y="24" fill="#F6F4EE" font-family="JetBrains Mono" font-size="8" opacity="0.7">AUTO_PIPELINE.PY</text>
-          </svg>
-        `
+        title: 'Port Operations (GCC / CONCOR) & AI Data Initiatives',
+        summary: 'Site data analysis, TDR workflow reports, and AI data training for the internal chatbot platform.',
+        problem: 'Scattered port operations site data and manual TDR workflow reporting alongside a need for clean AI training datasets.',
+        action: 'Built Excel-based tracking and reporting systems for GCC and CONCOR projects, documented TDR workflows, and curated AI data training sets.',
+        outcome: 'Clearer operational visibility across port teams and structured training inputs for internal AI deployment.',
+        tools: ['MS Excel (Adv)', 'AI Data Training', 'TDR Analysis', 'Reporting'],
+        svg: `<svg viewBox="0 0 320 140" class="w-full h-full"><rect width="320" height="140" fill="#F6F4EE"/><circle cx="70" cy="70" r="18" fill="#111111"/><circle cx="160" cy="40" r="12" fill="#FF4D00"/><circle cx="160" cy="100" r="12" fill="#111111"/><circle cx="250" cy="70" r="18" fill="#FF4D00"/><line x1="88" y1="64" x2="148" y2="44" stroke="#111111" stroke-width="2"/><line x1="88" y1="76" x2="148" y2="96" stroke="#111111" stroke-width="2"/><line x1="172" y1="44" x2="232" y2="64" stroke="#111111" stroke-width="2"/><line x1="172" y1="96" x2="232" y2="76" stroke="#111111" stroke-width="2"/><text x="20" y="22" fill="#111111" font-family="monospace" font-size="10">PORT DATA // AI PIPELINE</text></svg>`
+      },
+      {
+        id: 'finance-gov',
+        index: '05',
+        category: 'FINANCE',
+        tags: ['FINANCE', 'OPERATIONS'],
+        title: 'GST / TDS Compliance & Corporate Affairs',
+        summary: 'GST sales tracking, GST & TDS filing coordination, expense reporting, and director compliance records.',
+        problem: 'Multi-entity statutory deadlines requiring accurate reconciliation across finance and corporate governance.',
+        action: 'Managed GST sales tracking, GST/TDS filing coordination, expense trackers, and director onboarding/removal documentation.',
+        outcome: 'Consistent, audit-ready statutory records and streamlined monthly close coordination across departments.',
+        tools: ['GST Compliance', 'TDS Coordination', 'Corporate Affairs', 'Excel'],
+        svg: `<svg viewBox="0 0 320 140" class="w-full h-full"><rect width="320" height="140" fill="#111111"/><rect x="40" y="85" width="35" height="35" fill="#F6F4EE"/><rect x="95" y="65" width="35" height="55" fill="#F6F4EE"/><rect x="150" y="45" width="35" height="75" fill="#FF4D00"/><rect x="205" y="28" width="35" height="92" fill="#F6F4EE"/><text x="40" y="22" fill="#FF4D00" font-family="monospace" font-size="10">GST // TDS // GOVERNANCE</text></svg>`
+      },
+      {
+        id: 'hris',
+        index: '06',
+        category: 'OPERATIONS',
+        tags: ['OPERATIONS', 'AUTOMATION'],
+        title: 'Enterprise HRIS Rollout (Keka / "Brixter") & Web Revamp',
+        summary: 'Employee data ingestion, helpdesk setup, attendance workflows, and a 2-week WordPress company website revamp.',
+        problem: 'Disconnected HR spreadsheets and an outdated company website needing rapid operational modernization.',
+        action: 'Handled end-to-end Keka data ingestion, configured helpdesk/attendance workflows, ran employee workshops, and revamped the WordPress site in 2 weeks.',
+        outcome: 'Standardized internal HRIS workflows and delivered a refreshed web presence driving higher engagement.',
+        tools: ['Keka HRMS', 'WordPress CMS', 'SOP Playbooks', 'Change Mgmt'],
+        svg: `<svg viewBox="0 0 320 140" class="w-full h-full"><rect width="320" height="140" fill="#F6F4EE"/><rect x="30" y="30" width="260" height="80" fill="none" stroke="#111111" stroke-width="2"/><line x1="30" y1="55" x2="290" y2="55" stroke="#111111" stroke-width="1.5"/><circle cx="48" cy="42" r="4" fill="#FF4D00"/><circle cx="62" cy="42" r="4" fill="#111111"/><text x="45" y="85" fill="#111111" font-family="monospace" font-size="11">KEKA // WORDPRESS // OPS</text></svg>`
       }
     ];
+     
 
     const caseGrid = document.getElementById('case-grid');
     function renderCases(filter = 'ALL') {
