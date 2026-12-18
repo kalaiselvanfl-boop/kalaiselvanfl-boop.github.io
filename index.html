@@ -313,35 +313,138 @@
     </div>
   </div>
 </section>
-      <span>Tenders: <strong class="text-[#FF4D00]">80+</strong></span>
-      <span class="hidden text-[#111111]/30 sm:inline">•</span>
-      <span>Bengaluru, IN</span>
-    </div>
-  </div>
-</section>
 
 <!-- AWARDS & RECOGNITION -->
-<section id="awards" class="w-full border-t border-[#111111]/15 bg-[#F6F4EE] py-14 sm:py-20">
-  <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-    <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#FF4D00]">
-      // Recognition
-    </p>
-    <h2 class="mt-2 font-display text-3xl font-bold uppercase text-[#111111] sm:text-4xl">
-      Awards &amp; Milestones
-    </h2>
+<section id="awards" class="w-full overflow-hidden border-t border-[#111111]/15 bg-[#F6F4EE] py-14 sm:py-20">
+  <style>
+    @keyframes awardsScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .awards-track {
+      display: flex;
+      width: max-content;
+      animation: awardsScroll 28s linear infinite;
+    }
+    .awards-marquee:hover .awards-track {
+      animation-play-state: paused;
+    }
+  </style>
 
-    <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      <article class="border-2 border-[#111111] bg-[#111111] p-6 text-[#F6F4EE] shadow-[5px_5px_0px_#FF4D00]">
-        <p class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#FF4D00]">
-          3× Winner // Performance
+  <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div>
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-[#FF4D00]">
+          // Recognition
         </p>
-        <h3 class="mt-2 font-display text-2xl font-bold uppercase">
-          Monthly Excellence Award
+        <h2 class="mt-2 font-display text-3xl font-bold uppercase text-[#111111] sm:text-4xl">
+          Awards &amp; Milestones
+        </h2>
+      </div>
+
+      <!-- Compact Highlight Card -->
+      <div class="max-w-md border-2 border-[#111111] bg-[#111111] p-5 text-[#F6F4EE] shadow-[5px_5px_0px_#FF4D00]">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#FF4D00]">
+          3× Winner // International Trip Award
+        </p>
+        <h3 class="mt-1 font-display text-xl font-bold uppercase">
+          Monthly Excellence Awards
         </h3>
-        <p class="mt-2 text-sm leading-relaxed text-[#F6F4EE]/80">
+        <p class="mt-1.5 text-sm leading-relaxed text-[#F6F4EE]/80">
           Recognized three times for consistent ownership across finance compliance, tender execution, and operational problem-solving.
         </p>
-      </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auto-Scrolling Awards Gallery (Hover to Pause) -->
+  <div class="awards-marquee relative mt-10 w-full overflow-hidden py-4">
+    <div class="awards-track gap-6 pr-6">
+      <!-- SET 1 -->
+      <figure class="w-72 shrink-0 border-2 border-[#111111] bg-[#FFFFFF] p-2 shadow-[5px_5px_0px_#111111] transition-transform duration-300 hover:-translate-y-1">
+        <img src="Images/Award%20in%20maldvies.jpg" alt="Award in Maldives" class="h-44 w-full object-cover" />
+        <figcaption class="mt-2 border-t border-[#111111]/15 pt-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#111111]">
+          01 // Award in Maldives
+        </figcaption>
+      </figure>
+
+      <figure class="w-72 shrink-0 border-2 border-[#111111] bg-[#FFFFFF] p-2 shadow-[5px_5px_0px_#FF4D00] transition-transform duration-300 hover:-translate-y-1">
+        <img src="Images/certificate%20maldvies.jpg" alt="Certificate of Appreciation - Maldives" class="h-44 w-full object-contain bg-[#F6F4EE]" />
+        <figcaption class="mt-2 border-t border-[#111111]/15 pt-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#111111]">
+          02 // Certificate of Appreciation
+        </figcaption>
+      </figure>
+
+      <figure class="w-72 shrink-0 border-2 border-[#111111] bg-[#FFFFFF] p-2 shadow-[5px_5px_0px_#111111] transition-transform duration-300 hover:-translate-y-1">
+        <img src="Images/MOnthly%20awards.jpg" alt="Monthly Excellence Award" class="h-44 w-full object-contain bg-[#F6F4EE]" />
+        <figcaption class="mt-2 border-t border-[#111111]/15 pt-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#111111]">
+          03 // Monthly Excellence Award
+        </figcaption>
+      </figure>
+
+      <figure class="w-72 shrink-0 border-2 border-[#111111] bg-[#FFFFFF] p-2 shadow-[5px_5px_0px_#FF4D00] transition-transform duration-300 hover:-translate-y-1">
+        <img src="Images/monthly%20awards_01.jpg" alt="Monthly Excellence Award 2" class="h-44 w-full object-contain bg-[#F6F4EE]" />
+        <figcaption class="mt-2 border-t border-[#111111]/15 pt-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#111111]">
+          04 // Monthly Excellence Award II
+        </figcaption>
+      </figure>
+
+      <figure class="w-72 shrink-0 border-2 border-[#111111] bg-[#FFFFFF] p-2 shadow-[5px_5px_0px_#111111] transition-transform duration-300 hover:-translate-y-1">
+        <img src="Images/Pass%20Trip%20Ward%20to%20Interionla%20second%20time.jpg" alt="Performance Confirmation Pass" class="h-44 w-full object-contain bg-[#F6F4EE]" />
+        <figcaption class="mt-2 border-t border-[#111111]/15 pt-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#111111]">
+          05 // International Trip Pass (2×)
+        </figcaption>
+      </figure>
+
+      <figure class="w-72 shrink-0 border-2 border-[#111111] bg-[#FFFFFF] p-2 shadow-[5px_5px_0px_#FF4D00] transition-transform duration-300 hover:-translate-y-1">
+        <img src="Images/Trip%20Ward%20to%20Interionla%20second%20time.jpg" alt="Monthly Excellence Award - Trip" class="h-44 w-full object-contain bg-[#F6F4EE]" />
+        <figcaption class="mt-2 border-t border-[#111111]/15 pt-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#111111]">
+          06 // Excellence Award — 2nd Trip
+        </figcaption>
+      </figure>
+
+      <!-- SET 2 (Duplicate for seamless infinite loop) -->
+      <figure class="w-72 shrink-0 border-2 border-[#111111] bg-[#FFFFFF] p-2 shadow-[5px_5px_0px_#111111]" aria-hidden="true">
+        <img src="Images/Award%20in%20maldvies.jpg" alt="" class="h-44 w-full object-cover" />
+        <figcaption class="mt-2 border-t border-[#111111]/15 pt-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#111111]">
+          01 // Award in Maldives
+        </figcaption>
+      </figure>
+
+      <figure class="w-72 shrink-0 border-2 border-[#111111] bg-[#FFFFFF] p-2 shadow-[5px_5px_0px_#FF4D00]" aria-hidden="true">
+        <img src="Images/certificate%20maldvies.jpg" alt="" class="h-44 w-full object-contain bg-[#F6F4EE]" />
+        <figcaption class="mt-2 border-t border-[#111111]/15 pt-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#111111]">
+          02 // Certificate of Appreciation
+        </figcaption>
+      </figure>
+
+      <figure class="w-72 shrink-0 border-2 border-[#111111] bg-[#FFFFFF] p-2 shadow-[5px_5px_0px_#111111]" aria-hidden="true">
+        <img src="Images/MOnthly%20awards.jpg" alt="" class="h-44 w-full object-contain bg-[#F6F4EE]" />
+        <figcaption class="mt-2 border-t border-[#111111]/15 pt-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#111111]">
+          03 // Monthly Excellence Award
+        </figcaption>
+      </figure>
+
+      <figure class="w-72 shrink-0 border-2 border-[#111111] bg-[#FFFFFF] p-2 shadow-[5px_5px_0px_#FF4D00]" aria-hidden="true">
+        <img src="Images/monthly%20awards_01.jpg" alt="" class="h-44 w-full object-contain bg-[#F6F4EE]" />
+        <figcaption class="mt-2 border-t border-[#111111]/15 pt-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#111111]">
+          04 // Monthly Excellence Award II
+        </figcaption>
+      </figure>
+
+      <figure class="w-72 shrink-0 border-2 border-[#111111] bg-[#FFFFFF] p-2 shadow-[5px_5px_0px_#111111]" aria-hidden="true">
+        <img src="Images/Pass%20Trip%20Ward%20to%20Interionla%20second%20time.jpg" alt="" class="h-44 w-full object-contain bg-[#F6F4EE]" />
+        <figcaption class="mt-2 border-t border-[#111111]/15 pt-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#111111]">
+          05 // International Trip Pass (2×)
+        </figcaption>
+      </figure>
+
+      <figure class="w-72 shrink-0 border-2 border-[#111111] bg-[#FFFFFF] p-2 shadow-[5px_5px_0px_#FF4D00]" aria-hidden="true">
+        <img src="Images/Trip%20Ward%20to%20Interionla%20second%20time.jpg" alt="" class="h-44 w-full object-contain bg-[#F6F4EE]" />
+        <figcaption class="mt-2 border-t border-[#111111]/15 pt-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#111111]">
+          06 // Excellence Award — 2nd Trip
+        </figcaption>
+      </figure>
     </div>
   </div>
 </section>
